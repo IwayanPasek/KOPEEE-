@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kopi Y - Cek Status Pesanan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="./assets/css/app.css">
+  <script type="module" src="./assets/js/pages/lookup.js"></script>
+</head>
+<body class="bg-kopiy-canvas text-kopiy-ink font-sans antialiased min-h-screen flex flex-col">
+  <header class="sticky top-0 z-30 bg-kopiy-canvas/95 backdrop-blur-md border-b border-kopiy-border pt-safe">
+    <div class="max-w-lg mx-auto px-4 sm:px-6 h-16 flex items-center gap-2">
+      <a href="./index.html" aria-label="Kembali ke menu"
+        class="w-10 h-10 -ml-2 rounded-full flex items-center justify-center text-kopiy-primary hover:bg-kopiy-warm transition-colors">
+        <span class="material-symbols-outlined text-[20px]">arrow_back_ios_new</span>
+      </a>
+      <h1 class="text-lg font-bold text-kopiy-primary truncate">Cek Status Pesanan</h1>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-lg mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div class="flex justify-center">
+      <div class="relative w-20 h-20 rounded-full bg-kopiy-warm flex items-center justify-center border border-kopiy-border shadow-soft">
+        <span class="material-symbols-outlined text-kopiy-accent text-[38px] icon-filled">local_cafe</span>
+        <span class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-kopiy-primary text-white flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[16px]">two_wheeler</span>
+        </span>
+      </div>
+    </div>
+
+    <section class="bg-kopiy-surface border border-kopiy-border rounded-2xl p-6 shadow-soft text-center">
+      <h2 class="text-xl font-extrabold text-kopiy-primary tracking-tight">Lacak Pesanan Kopimu</h2>
+      <p class="text-xs sm:text-sm text-kopiy-muted mt-1.5 mb-6 leading-relaxed">
+        Masukkan nomor pesanan yang tertera pada struk atau pesan konfirmasi WhatsApp.
+      </p>
+
+      <form id="tracking-form" class="text-left space-y-4" novalidate>
+        <div>
+          <label for="order-input" class="block text-xs font-label font-semibold uppercase tracking-wider text-kopiy-primary mb-1.5">
+            Nomor Pesanan (Order ID)
+          </label>
+          <div class="relative flex items-center">
+            <span class="absolute left-3.5 text-sm font-label font-semibold text-kopiy-muted select-none pointer-events-none">#KY-</span>
+            <input id="order-input" name="order_id" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="1024" required
+              class="w-full bg-white border border-kopiy-border rounded-xl pl-14 pr-11 py-3 text-base font-bold text-kopiy-primary tabular-nums placeholder:text-kopiy-placeholder focus:border-kopiy-accent-text focus:ring-2 focus:ring-kopiy-accent/20 outline-none transition">
+            <button id="clear-btn" type="button" aria-label="Bersihkan nomor pesanan"
+              class="hidden absolute right-3 w-7 h-7 rounded-full bg-kopiy-subtle text-kopiy-muted hover:bg-kopiy-warm items-center justify-center transition-colors">
+              <span class="material-symbols-outlined text-[16px]">close</span>
+            </button>
+          </div>
+          <p class="text-xs text-kopiy-muted mt-1.5">Format: angka setelah #KY- (contoh demo: 1024, 1025, 1026)</p>
+          <p id="lookup-error" class="hidden text-xs text-kopiy-danger-text bg-kopiy-danger-bg/60 border border-kopiy-danger/20 rounded-lg px-3 py-2 mt-2"></p>
+        </div>
+
+        <button type="submit"
+          class="w-full bg-kopiy-primary hover:bg-kopiy-primary-hover active:scale-[0.99] text-white font-bold text-sm py-3.5 rounded-xl inline-flex items-center justify-center gap-2 shadow-sm transition-all">
+          <span>Lacak Status Kopi</span>
+          <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+        </button>
+      </form>
+    </section>
+
+    <section id="recent-order-section" class="hidden space-y-2.5">
+      <div class="flex items-center justify-center gap-1.5 text-xs font-label font-medium text-kopiy-muted">
+        <span class="material-symbols-outlined text-[16px] text-kopiy-accent">history</span>
+        <span>Pesanan Terakhir di Perangkat Ini</span>
+      </div>
+      <div id="recent-order-slot"></div>
+    </section>
+  </main>
+
+  <footer class="py-6 px-4 text-center space-y-2">
+    <p class="text-xs text-kopiy-muted">Lupa atau kehilangan nomor pesanan Anda?</p>
+    <a id="cs-wa-link" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer"
+      class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-kopiy-surface border border-kopiy-border hover:bg-kopiy-subtle text-kopiy-primary text-xs font-semibold transition-colors">
+      <span class="material-symbols-outlined text-[16px] text-kopiy-accent">chat</span>
+      <span>Bantuan Kasir Kopi Y via WhatsApp</span>
+    </a>
+  </footer>
+</body>
+</html>

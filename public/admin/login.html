@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kopi Y - Login Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <script type="module" src="../assets/js/pages/admin-login.js"></script>
+</head>
+<body class="bg-kopiy-canvas text-kopiy-ink font-sans antialiased min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 flex items-center justify-center opacity-[0.03] select-none">
+    <span class="material-symbols-outlined text-[24rem] sm:text-[30rem] text-kopiy-primary">local_cafe</span>
+  </div>
+
+  <main class="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-6 py-10">
+    <div class="w-full max-w-[440px] space-y-5">
+      <div id="active-session-banner" class="hidden bg-kopiy-subtle border border-kopiy-border rounded-xl px-4 py-3 items-center justify-between gap-3 shadow-soft">
+        <div class="text-xs text-kopiy-ink">
+          <span class="font-bold block text-kopiy-primary">Sesi admin masih aktif</span>
+          <span class="text-kopiy-muted">Anda dapat langsung membuka workspace.</span>
+        </div>
+        <a href="./dashboard.html" class="shrink-0 px-3 py-1.5 rounded-lg bg-kopiy-primary text-white text-xs font-bold hover:bg-kopiy-primary-hover transition-colors">
+          Buka Dashboard
+        </a>
+      </div>
+
+      <section class="bg-kopiy-surface border border-kopiy-border rounded-2xl shadow-soft p-6 sm:p-8">
+        <div class="flex items-center justify-between gap-3 mb-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-kopiy-primary text-white flex items-center justify-center font-extrabold text-base">
+              Y
+            </div>
+            <h1 class="text-2xl font-extrabold text-kopiy-primary tracking-tight">Kopi Y</h1>
+          </div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-kopiy-warm text-kopiy-accent-text font-label text-[11px] font-semibold">
+            Admin Panel
+          </span>
+        </div>
+
+        <p class="text-sm text-kopiy-muted mb-6">
+          Masuk untuk mengelola pesanan aktif, kurir, dan ketersediaan menu kedai.
+        </p>
+
+        <div id="login-error" role="alert" class="hidden mb-4 p-3 rounded-xl bg-kopiy-danger-bg/75 border border-kopiy-danger/25 text-xs font-medium text-kopiy-danger-text items-start gap-2">
+          <span class="material-symbols-outlined text-[18px] shrink-0">error</span>
+          <span id="login-error-text"></span>
+        </div>
+
+        <form id="admin-login-form" class="space-y-4" novalidate>
+          <div>
+            <label for="identifier" class="block text-xs font-label font-semibold text-kopiy-ink mb-1.5">
+              Email / Username
+            </label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-kopiy-muted text-[18px] pointer-events-none">alternate_email</span>
+              <input id="identifier" name="identifier" type="text" autocomplete="username" placeholder="Username admin" required
+                class="w-full bg-white text-kopiy-ink border border-kopiy-border rounded-lg pl-10 pr-3.5 py-2.5 text-sm placeholder:text-kopiy-placeholder focus:border-kopiy-accent-text focus:ring-2 focus:ring-kopiy-accent/20 outline-none transition">
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="password-input" class="text-xs font-label font-semibold text-kopiy-ink">
+                Password
+              </label>
+              <button id="forgot-password-btn" type="button"
+                class="text-xs font-label font-semibold text-kopiy-accent-text hover:text-kopiy-primary hover:underline underline-offset-2 transition-colors">
+                Lupa Password?
+              </button>
+            </div>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-kopiy-muted text-[18px] pointer-events-none">lock</span>
+              <input id="password-input" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required
+                class="w-full bg-white text-kopiy-ink border border-kopiy-border rounded-lg pl-10 pr-11 py-2.5 text-sm placeholder:text-kopiy-placeholder focus:border-kopiy-accent-text focus:ring-2 focus:ring-kopiy-accent/20 outline-none transition">
+              <button id="toggle-password-btn" type="button" aria-label="Tampilkan atau sembunyikan password"
+                class="absolute right-2.5 p-1 rounded-md text-kopiy-muted hover:text-kopiy-primary transition-colors">
+                <span id="eye-icon" class="material-symbols-outlined text-[18px] block">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="forgot-password-info" class="hidden p-3 rounded-xl bg-kopiy-subtle border border-kopiy-border text-xs text-kopiy-ink leading-relaxed">
+            Hubungi Super Admin IT Kopi Y untuk reset atau pemulihan akses akun admin.
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input id="remember-device" type="checkbox" class="w-4 h-4 rounded border-kopiy-border accent-[#4A2E18] cursor-pointer">
+              <span class="text-xs text-kopiy-muted hover:text-kopiy-ink transition-colors">Ingat saya di perangkat ini</span>
+            </label>
+          </div>
+
+          <button id="submit-btn" type="submit"
+            class="w-full bg-kopiy-primary hover:bg-kopiy-primary-hover active:scale-[0.99] text-white font-bold text-sm py-3 px-4 rounded-xl inline-flex items-center justify-center gap-2 shadow-soft transition-all">
+            <span>Masuk ke Dashboard</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </button>
+        </form>
+      </section>
+
+      <div class="text-center space-y-2">
+        <a href="../index.html"
+          class="inline-flex items-center gap-1.5 text-xs font-semibold text-kopiy-muted hover:text-kopiy-primary underline-offset-4 hover:underline transition-colors">
+          <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+          <span>Kembali ke Halaman Toko</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="relative z-10 py-4 px-4 text-center text-[11px] text-kopiy-muted">
+    © 2026 Kopi Y Artisan Roastery • Sistem Manajemen Kedai
+  </footer>
+</body>
+</html>

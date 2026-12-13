@@ -1,0 +1,6 @@
+.env
+.env.local
+.env.*.local
+db_kopi_order_tidb.sql
+public/README.md
+*.log

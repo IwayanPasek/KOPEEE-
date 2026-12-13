@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kopi Y Admin - Pesanan Aktif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <script type="module" src="../assets/js/pages/admin-orders.js"></script>
+</head>
+<body class="bg-kopiy-canvas text-kopiy-ink font-sans antialiased min-h-screen flex flex-col">
+  <header class="sticky top-0 z-30 bg-kopiy-canvas/95 backdrop-blur-md border-b border-kopiy-border pt-safe">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-kopiy-primary text-white flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]">local_cafe</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="text-base font-extrabold text-kopiy-primary leading-none truncate">Kopi Y</span>
+          <span class="text-[10px] font-label uppercase tracking-wider text-kopiy-muted mt-0.5">Admin Workspace</span>
+        </div>
+      </div>
+
+      <nav aria-label="Navigasi Admin Desktop" class="hidden sm:flex items-center p-1 bg-kopiy-subtle border border-kopiy-border rounded-xl gap-1">
+        <a href="./dashboard.html" aria-current="page"
+          class="px-4 py-1.5 rounded-lg bg-kopiy-primary text-white text-xs font-bold shadow-sm whitespace-nowrap">
+          Pesanan Aktif
+        </a>
+        <a href="./menu.html"
+          class="px-4 py-1.5 rounded-lg text-xs font-semibold text-kopiy-muted hover:text-kopiy-primary hover:bg-kopiy-warm/60 transition-colors whitespace-nowrap">
+          Kelola Menu
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="../index.html" target="_blank" rel="noopener noreferrer" title="Lihat toko pembeli"
+          class="hidden md:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-kopiy-border bg-white text-xs font-semibold text-kopiy-primary hover:bg-kopiy-subtle transition-colors">
+          <span class="material-symbols-outlined text-[16px]">storefront</span>
+          <span>Toko</span>
+        </a>
+        <button id="logout-btn" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-kopiy-border bg-white text-xs font-semibold text-kopiy-muted hover:text-kopiy-danger-text hover:bg-kopiy-danger-bg/50 transition-colors">
+          <span class="material-symbols-outlined text-[17px]">logout</span>
+          <span class="hidden sm:inline">Keluar</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Switcher -->
+    <nav aria-label="Navigasi Admin Mobile" class="flex sm:hidden border-t border-kopiy-border bg-kopiy-surface px-4 py-2 gap-2">
+      <a href="./dashboard.html" aria-current="page"
+        class="flex-1 text-center py-2 rounded-lg bg-kopiy-primary text-white text-xs font-bold">
+        Pesanan Aktif
+      </a>
+      <a href="./menu.html"
+        class="flex-1 text-center py-2 rounded-lg bg-kopiy-subtle text-kopiy-muted text-xs font-semibold border border-kopiy-border">
+        Kelola Menu
+      </a>
+    </nav>
+  </header>
+
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- Top Header & Refresh Bar -->
+    <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-kopiy-primary tracking-tight">Manajemen Pesanan Aktif</h1>
+        <p class="text-xs sm:text-sm text-kopiy-muted mt-1">
+          Perubahan status dan kurir langsung tersinkronisasi ke halaman Live Tracking pembeli.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2 self-start sm:self-auto">
+        <span class="text-xs text-kopiy-muted">Sinkron: <strong id="last-sync-time" class="text-kopiy-ink">Baru saja</strong></span>
+        <button id="refresh-orders-btn" type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-kopiy-border hover:bg-kopiy-subtle text-xs font-bold text-kopiy-primary shadow-sm transition-colors">
+          <span id="refresh-icon" class="material-symbols-outlined text-[18px] text-kopiy-accent transition-transform duration-300">refresh</span>
+          <span>Segarkan</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Metric Strip -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4" aria-label="Ringkasan Pesanan">
+      <div class="bg-kopiy-surface border border-kopiy-border rounded-2xl p-4 shadow-soft flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-kopiy-warm text-kopiy-accent-text flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[24px]">skillet</span>
+        </div>
+        <div>
+          <span class="block text-[11px] font-label font-semibold uppercase tracking-wider text-kopiy-muted">Perlu Diproses</span>
+          <div class="flex items-baseline gap-2 mt-0.5">
+            <span id="metric-process" class="text-2xl font-extrabold text-kopiy-primary tabular-nums">0</span>
+            <span class="text-[11px] font-label font-semibold px-2 py-0.5 rounded-full bg-kopiy-warm text-kopiy-accent-text">Butuh Barista</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-kopiy-surface border border-kopiy-border rounded-2xl p-4 shadow-soft flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-kopiy-subtle text-kopiy-accent-text flex items-center justify-center shrink-0 border border-kopiy-border">
+          <span class="material-symbols-outlined text-[24px]">two_wheeler</span>
+        </div>
+        <div>
+          <span class="block text-[11px] font-label font-semibold uppercase tracking-wider text-kopiy-muted">Dalam Pengantaran</span>
+          <div class="flex items-baseline gap-2 mt-0.5">
+            <span id="metric-delivery" class="text-2xl font-extrabold text-kopiy-primary tabular-nums">0</span>
+            <span class="text-[11px] font-label font-semibold px-2 py-0.5 rounded-full bg-kopiy-subtle text-kopiy-ink border border-kopiy-border">Di Jalan</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-kopiy-surface border border-kopiy-border rounded-2xl p-4 shadow-soft flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[24px]">check_circle</span>
+        </div>
+        <div>
+          <span class="block text-[11px] font-label font-semibold uppercase tracking-wider text-kopiy-muted">Selesai Hari Ini</span>
+          <div class="flex items-baseline gap-2 mt-0.5">
+            <span id="metric-completed" class="text-2xl font-extrabold text-kopiy-primary tabular-nums">0</span>
+            <span class="text-[11px] font-label font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900">Terkirim</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Pills & Search -->
+    <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-3" aria-label="Filter dan Pencarian Pesanan">
+      <div id="order-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+        <button type="button" data-status="all" aria-pressed="true"
+          class="order-filter-pill shrink-0 whitespace-nowrap px-3.5 py-2 rounded-full bg-kopiy-primary text-white border border-kopiy-primary text-xs font-semibold transition-colors">
+          Semua (<span class="count-all tabular-nums">0</span>)
+        </button>
+        <button type="button" data-status="received" aria-pressed="false"
+          class="order-filter-pill shrink-0 whitespace-nowrap px-3.5 py-2 rounded-full bg-white border border-kopiy-border text-kopiy-muted hover:border-kopiy-accent text-xs font-medium transition-colors">
+          Diterima (<span class="count-received tabular-nums">0</span>)
+        </button>
+        <button type="button" data-status="brewing" aria-pressed="false"
+          class="order-filter-pill shrink-0 whitespace-nowrap px-3.5 py-2 rounded-full bg-white border border-kopiy-border text-kopiy-muted hover:border-kopiy-accent text-xs font-medium transition-colors">
+          Diseduh (<span class="count-brewing tabular-nums">0</span>)
+        </button>
+        <button type="button" data-status="delivery" aria-pressed="false"
+          class="order-filter-pill shrink-0 whitespace-nowrap px-3.5 py-2 rounded-full bg-white border border-kopiy-border text-kopiy-muted hover:border-kopiy-accent text-xs font-medium transition-colors">
+          Diantar (<span class="count-delivery tabular-nums">0</span>)
+        </button>
+        <button type="button" data-status="completed" aria-pressed="false"
+          class="order-filter-pill shrink-0 whitespace-nowrap px-3.5 py-2 rounded-full bg-white border border-kopiy-border text-kopiy-muted hover:border-kopiy-accent text-xs font-medium transition-colors">
+          Selesai (<span class="count-completed tabular-nums">0</span>)
+        </button>
+      </div>
+
+      <div class="relative w-full lg:w-80 shrink-0">
+        <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-kopiy-muted text-[19px] pointer-events-none">search</span>
+        <input id="order-search" type="search" placeholder="Cari Order ID, nama, atau no. HP..."
+          aria-label="Cari pesanan"
+          class="w-full bg-white text-kopiy-ink border border-kopiy-border rounded-xl pl-10 pr-4 py-2.5 text-sm placeholder:text-kopiy-placeholder focus:border-kopiy-accent-text focus:ring-2 focus:ring-kopiy-accent/20 outline-none transition">
+      </div>
+    </section>
+
+    <!-- Orders Stream -->
+    <section id="orders-stream" class="space-y-4" aria-label="Daftar Pesanan"></section>
+  </main>
+
+  <footer class="border-t border-kopiy-border bg-kopiy-subtle/60 py-5 px-4 sm:px-6 lg:px-8 text-xs text-kopiy-muted">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <div class="inline-flex items-center gap-1.5 font-medium">
+        <span class="material-symbols-outlined text-[16px] text-kopiy-accent">coffee</span>
+        <span>Kopi Y Artisan Roastery - Manajemen Operasional Kedai</span>
+      </div>
+      <span>© 2026 Kopi Y. Hak Cipta Dilindungi.</span>
+    </div>
+  </footer>
+</body>
+</html>

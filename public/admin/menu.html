@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kopi Y Admin - Kelola Menu &amp; Stok</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <script type="module" src="../assets/js/pages/admin-menu.js"></script>
+</head>
+<body class="bg-kopiy-canvas text-kopiy-ink font-sans antialiased min-h-screen flex flex-col">
+  <header class="sticky top-0 z-30 bg-kopiy-canvas/95 backdrop-blur-md border-b border-kopiy-border pt-safe">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-kopiy-primary text-white flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]">local_cafe</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="text-base font-extrabold text-kopiy-primary leading-none truncate">Kopi Y</span>
+          <span class="text-[10px] font-label uppercase tracking-wider text-kopiy-muted mt-0.5">Admin Workspace</span>
+        </div>
+      </div>
+
+      <nav aria-label="Navigasi Admin Desktop" class="hidden sm:flex items-center p-1 bg-kopiy-subtle border border-kopiy-border rounded-xl gap-1">
+        <a href="./dashboard.html"
+          class="px-4 py-1.5 rounded-lg text-xs font-semibold text-kopiy-muted hover:text-kopiy-primary hover:bg-kopiy-warm/60 transition-colors whitespace-nowrap">
+          Pesanan Aktif
+        </a>
+        <a href="./menu.html" aria-current="page"
+          class="px-4 py-1.5 rounded-lg bg-kopiy-primary text-white text-xs font-bold shadow-sm whitespace-nowrap">
+          Kelola Menu
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="../index.html" target="_blank" rel="noopener noreferrer" title="Lihat toko pembeli"
+          class="hidden md:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-kopiy-border bg-white text-xs font-semibold text-kopiy-primary hover:bg-kopiy-subtle transition-colors">
+          <span class="material-symbols-outlined text-[16px]">storefront</span>
+          <span>Toko</span>
+        </a>
+        <button id="logout-btn" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-kopiy-border bg-white text-xs font-semibold text-kopiy-muted hover:text-kopiy-danger-text hover:bg-kopiy-danger-bg/50 transition-colors">
+          <span class="material-symbols-outlined text-[17px]">logout</span>
+          <span class="hidden sm:inline">Keluar</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Switcher -->
+    <nav aria-label="Navigasi Admin Mobile" class="flex sm:hidden border-t border-kopiy-border bg-kopiy-surface px-4 py-2 gap-2">
+      <a href="./dashboard.html"
+        class="flex-1 text-center py-2 rounded-lg bg-kopiy-subtle text-kopiy-muted text-xs font-semibold border border-kopiy-border">
+        Pesanan Aktif
+      </a>
+      <a href="./menu.html" aria-current="page"
+        class="flex-1 text-center py-2 rounded-lg bg-kopiy-primary text-white text-xs font-bold">
+        Kelola Menu
+      </a>
+    </nav>
+  </header>
+
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- Top Header & Add Button -->
+    <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-kopiy-primary tracking-tight">Daftar Menu Kopi Y</h1>
+        <p class="text-xs sm:text-sm text-kopiy-muted mt-1">
+          Atur ketersediaan stok, harga jual, dan menu baru secara instan untuk etalase pembeli.
+        </p>
+      </div>
+
+      <button id="add-product-btn" type="button"
+        class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-kopiy-primary hover:bg-kopiy-primary-hover active:scale-[0.99] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 shadow-soft transition-all shrink-0">
+        <span class="material-symbols-outlined text-[19px]">add</span>
+        <span>Tambah Produk</span>
+      </button>
+    </section>
+
+    <!-- Summary Metrics -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4" aria-label="Ringkasan Stok Menu">
+      <div class="bg-kopiy-surface border border-kopiy-border rounded-2xl p-4 shadow-soft flex items-center justify-between gap-3">
+        <div>
+          <span class="block text-[11px] font-label font-semibold uppercase tracking-wider text-kopiy-muted">Total Item Menu</span>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="metric-total-menu" class="text-2xl font-extrabold text-kopiy-primary tabular-nums">0</span>
+            <span class="text-xs text-kopiy-muted">produk terdaftar</span>
+          </div>
+        </div>
+        <div class="w-11 h-11 rounded-xl bg-kopiy-warm text-kopiy-accent-text flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]">inventory_2</span>
+        </div>
+      </div>
+
+      <div class="bg-kopiy-surface border border-kopiy-border rounded-2xl p-4 shadow-soft flex items-center justify-between gap-3">
+        <div>
+          <span class="block text-[11px] font-label font-semibold uppercase tracking-wider text-kopiy-muted">Tersedia Ready</span>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="metric-ready-menu" class="text-2xl font-extrabold text-kopiy-primary tabular-nums">0</span>
+            <span id="metric-ready-rate" class="text-[11px] font-label font-semibold px-2 py-0.5 rounded-full bg-kopiy-warm text-kopiy-accent-text tabular-nums">0%</span>
+          </div>
+        </div>
+        <div class="w-11 h-11 rounded-xl bg-kopiy-subtle text-kopiy-accent-text border border-kopiy-border flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]">check_circle</span>
+        </div>
+      </div>
+
+      <div class="bg-kopiy-surface border border-kopiy-border rounded-2xl p-4 shadow-soft flex items-center justify-between gap-3">
+        <div>
+          <span class="block text-[11px] font-label font-semibold uppercase tracking-wider text-kopiy-muted">Habis / Sold Out</span>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="metric-soldout-menu" class="text-2xl font-extrabold text-kopiy-danger tabular-nums">0</span>
+            <span class="text-[11px] font-label font-semibold px-2 py-0.5 rounded-full bg-kopiy-danger-bg text-kopiy-danger-text">Perlu Restock</span>
+          </div>
+        </div>
+        <div class="w-11 h-11 rounded-xl bg-kopiy-danger-bg text-kopiy-danger-text flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]">remove_shopping_cart</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Category Filter Row -->
+    <section class="bg-kopiy-surface border border-kopiy-border rounded-2xl p-4 shadow-soft flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+      <div class="relative flex-1 lg:max-w-md">
+        <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-kopiy-muted text-[19px] pointer-events-none">search</span>
+        <input id="product-search" type="search" placeholder="Cari nama kopi atau kategori..."
+          aria-label="Cari produk menu"
+          class="w-full bg-white text-kopiy-ink border border-kopiy-border rounded-xl pl-10 pr-4 py-2.5 text-sm placeholder:text-kopiy-placeholder focus:border-kopiy-accent-text focus:ring-2 focus:ring-kopiy-accent/20 outline-none transition">
+      </div>
+
+      <div id="menu-category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+        <button type="button" data-category="all" aria-pressed="true"
+          class="menu-cat-pill shrink-0 whitespace-nowrap px-3.5 py-2 rounded-full bg-kopiy-primary text-white border border-kopiy-primary text-xs font-semibold transition-colors">
+          Semua (<span id="cat-count-all" class="tabular-nums">0</span>)
+        </button>
+        <button type="button" data-category="Espresso Based" aria-pressed="false"
+          class="menu-cat-pill shrink-0 whitespace-nowrap px-3.5 py-2 rounded-full bg-white border border-kopiy-border text-kopiy-muted hover:border-kopiy-accent text-xs font-medium transition-colors">
+          Espresso Based
+        </button>
+        <button type="button" data-category="Cold Brew" aria-pressed="false"
+          class="menu-cat-pill shrink-0 whitespace-nowrap px-3.5 py-2 rounded-full bg-white border border-kopiy-border text-kopiy-muted hover:border-kopiy-accent text-xs font-medium transition-colors">
+          Cold Brew
+        </button>
+        <button type="button" data-category="Manual Brew" aria-pressed="false"
+          class="menu-cat-pill shrink-0 whitespace-nowrap px-3.5 py-2 rounded-full bg-white border border-kopiy-border text-kopiy-muted hover:border-kopiy-accent text-xs font-medium transition-colors">
+          Manual Brew
+        </button>
+        <button type="button" data-category="Non-Coffee" aria-pressed="false"
+          class="menu-cat-pill shrink-0 whitespace-nowrap px-3.5 py-2 rounded-full bg-white border border-kopiy-border text-kopiy-muted hover:border-kopiy-accent text-xs font-medium transition-colors">
+          Non-Coffee
+        </button>
+      </div>
+    </section>
+
+    <!-- Product Management Table -->
+    <section class="bg-kopiy-surface border border-kopiy-border rounded-2xl shadow-soft overflow-hidden">
+      <div class="hidden lg:grid grid-cols-12 items-center bg-kopiy-subtle border-b border-kopiy-border px-6 py-3 text-kopiy-muted font-label text-[11px] font-semibold uppercase tracking-wider">
+        <div class="col-span-5">Produk &amp; Kategori</div>
+        <div class="col-span-3">Varian / Ukuran</div>
+        <div class="col-span-2">Harga Jual</div>
+        <div class="col-span-2 text-right">Status &amp; Aksi</div>
+      </div>
+
+      <div id="product-rows-container"></div>
+
+      <div class="bg-kopiy-subtle/70 border-t border-kopiy-border px-4 sm:px-6 py-3 flex items-center justify-between text-xs text-kopiy-muted">
+        <span id="menu-footer-summary">Menampilkan 0 menu</span>
+        <span class="hidden sm:inline">Perubahan otomatis tersinkron ke etalase pembeli</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-kopiy-border bg-kopiy-subtle/60 py-5 px-4 sm:px-6 lg:px-8 text-xs text-kopiy-muted">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <span>Kopi Y Artisan Roastery - Manajemen Operasional Kedai</span>
+      <span>© 2026 Kopi Y. Hak Cipta Dilindungi.</span>
+    </div>
+  </footer>
+
+  <!-- Unified Create / Edit Product Modal -->
+  <div id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading"
+    class="hidden fixed inset-0 z-50 overflow-y-auto bg-kopiy-ink/45 backdrop-blur-sm">
+    <div class="min-h-full flex items-center justify-center p-4">
+    <div class="bg-white border border-kopiy-border rounded-2xl w-full max-w-lg shadow-float overflow-hidden">
+      <div class="px-5 py-4 bg-kopiy-subtle border-b border-kopiy-border flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-kopiy-accent text-[22px]">coffee</span>
+          <h2 id="modal-heading" class="text-base font-bold text-kopiy-primary">Tambah Produk Menu</h2>
+        </div>
+        <button id="close-modal-btn" type="button" aria-label="Tutup modal"
+          class="p-1.5 rounded-lg text-kopiy-muted hover:text-kopiy-primary hover:bg-kopiy-warm transition-colors">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <form id="product-form" class="p-5 space-y-4 max-h-[75vh] overflow-y-auto" novalidate>
+        <div>
+          <label for="modal-name" class="block text-xs font-label font-semibold text-kopiy-ink mb-1">
+            Nama Produk <span class="text-kopiy-danger">*</span>
+          </label>
+          <input id="modal-name" type="text" placeholder="Contoh: Es Kopi Susu Gula Aren" required
+            class="w-full bg-white text-kopiy-ink border border-kopiy-border rounded-lg px-3.5 py-2.5 text-sm placeholder:text-kopiy-placeholder focus:border-kopiy-accent-text focus:ring-2 focus:ring-kopiy-accent/20 outline-none transition">
+          <p id="err-modal-name" class="hidden text-xs text-kopiy-danger-text mt-1"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="modal-category" class="block text-xs font-label font-semibold text-kopiy-ink mb-1">
+              Kategori <span class="text-kopiy-danger">*</span>
+            </label>
+            <select id="modal-category" required
+              class="w-full bg-white text-kopiy-ink border border-kopiy-border rounded-lg px-3 py-2.5 text-sm focus:border-kopiy-accent-text focus:ring-2 focus:ring-kopiy-accent/20 outline-none transition">
+              <option value="Espresso Based">Espresso Based</option>
+              <option value="Cold Brew">Cold Brew</option>
+              <option value="Manual Brew">Manual Brew</option>
+              <option value="Non-Coffee">Non-Coffee</option>
+            </select>
+            <p id="err-modal-category" class="hidden text-xs text-kopiy-danger-text mt-1"></p>
+          </div>
+
+          <div>
+            <label for="modal-price" class="block text-xs font-label font-semibold text-kopiy-ink mb-1">
+              Harga Jual (IDR) <span class="text-kopiy-danger">*</span>
+            </label>
+            <input id="modal-price" type="number" min="1000" step="500" placeholder="18000" required
+              class="w-full bg-white text-kopiy-ink border border-kopiy-border rounded-lg px-3.5 py-2.5 text-sm font-bold tabular-nums placeholder:text-kopiy-placeholder focus:border-kopiy-accent-text focus:ring-2 focus:ring-kopiy-accent/20 outline-none transition">
+            <p id="err-modal-price" class="hidden text-xs text-kopiy-danger-text mt-1"></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="modal-variant" class="block text-xs font-label font-semibold text-kopiy-ink mb-1">
+              Varian / Ukuran <span class="text-kopiy-danger">*</span>
+            </label>
+            <input id="modal-variant" type="text" placeholder="Contoh: Reguler 250ml" required
+              class="w-full bg-white text-kopiy-ink border border-kopiy-border rounded-lg px-3.5 py-2.5 text-sm placeholder:text-kopiy-placeholder focus:border-kopiy-accent-text focus:ring-2 focus:ring-kopiy-accent/20 outline-none transition">
+            <p id="err-modal-variant" class="hidden text-xs text-kopiy-danger-text mt-1"></p>
+          </div>
+
+          <div>
+            <label for="modal-available" class="block text-xs font-label font-semibold text-kopiy-ink mb-1">
+              Status Ketersediaan
+            </label>
+            <select id="modal-available"
+              class="w-full bg-white text-kopiy-ink border border-kopiy-border rounded-lg px-3 py-2.5 text-sm focus:border-kopiy-accent-text focus:ring-2 focus:ring-kopiy-accent/20 outline-none transition">
+              <option value="true">Tersedia (Ready)</option>
+              <option value="false">Habis (Sold Out)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="modal-variant-note" class="block text-xs font-label font-semibold text-kopiy-ink mb-1">
+            Catatan Varian <span class="text-kopiy-muted font-normal">(Opsional)</span>
+          </label>
+          <input id="modal-variant-note" type="text" placeholder="Contoh: Normal Ice • Gula Aren Organik"
+            class="w-full bg-white text-kopiy-ink border border-kopiy-border rounded-lg px-3.5 py-2.5 text-sm placeholder:text-kopiy-placeholder focus:border-kopiy-accent-text focus:ring-2 focus:ring-kopiy-accent/20 outline-none transition">
+        </div>
+
+        <div>
+          <label for="modal-description" class="block text-xs font-label font-semibold text-kopiy-ink mb-1">
+            Deskripsi Singkat <span class="text-kopiy-muted font-normal">(Opsional)</span>
+          </label>
+          <textarea id="modal-description" rows="2" placeholder="Jelaskan karakter rasa atau bahan utama..."
+            class="w-full bg-white text-kopiy-ink border border-kopiy-border rounded-lg p-3 text-sm placeholder:text-kopiy-placeholder focus:border-kopiy-accent-text focus:ring-2 focus:ring-kopiy-accent/20 outline-none transition resize-none"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-kopiy-border">
+          <button id="cancel-modal-btn" type="button"
+            class="px-4 py-2.5 rounded-xl border border-kopiy-border bg-white text-xs font-semibold text-kopiy-muted hover:bg-kopiy-subtle transition-colors">
+            Batal
+          </button>
+          <button type="submit"
+            class="px-5 py-2.5 rounded-xl bg-kopiy-primary hover:bg-kopiy-primary-hover text-white text-xs font-bold transition-colors">
+            Simpan Perubahan
+          </button>
+        </div>
+      </form>
+    </div>
+    </div>
+  </div>
+
+  <!-- Inline Delete Confirmation Modal -->
+  <div id="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title"
+    class="hidden fixed inset-0 z-50 overflow-y-auto bg-kopiy-ink/45 backdrop-blur-sm">
+    <div class="min-h-full flex items-center justify-center p-4">
+      <div class="bg-white border border-kopiy-border rounded-2xl w-full max-w-sm p-5 shadow-float space-y-4">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-full bg-kopiy-danger-bg text-kopiy-danger-text flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]">delete</span>
+          </div>
+          <div>
+            <h2 id="delete-modal-title" class="text-base font-bold text-kopiy-primary">Hapus Produk?</h2>
+            <p id="delete-modal-desc" class="text-xs text-kopiy-muted mt-1 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2">
+          <button id="cancel-delete-btn" type="button"
+            class="px-4 py-2 rounded-xl border border-kopiy-border bg-white text-xs font-semibold text-kopiy-muted hover:bg-kopiy-subtle transition-colors">
+            Batal
+          </button>
+          <button id="confirm-delete-btn" type="button"
+            class="px-4 py-2 rounded-xl bg-kopiy-danger hover:bg-kopiy-danger-text text-white text-xs font-bold transition-colors">
+            Ya, Hapus
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
