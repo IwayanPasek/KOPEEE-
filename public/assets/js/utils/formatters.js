@@ -108,12 +108,26 @@
     };
   }
 
-  function validateProductForm({ name, category, price, variant }) {
+  function isValidProductImageUrl(rawUrl) {
+    const value = String(rawUrl ?? '').trim();
+    if (!value) return true;
+    if (value.length > 255) return false;
+    if (value.startsWith('/') && !value.startsWith('//')) return true;
+    try {
+      const parsed = new URL(value);
+      return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+    } catch {
+      return false;
+    }
+  }
+
+  function validateProductForm({ name, category, price, variant, image }) {
     const errors = {};
     const cleanName = String(name ?? '').trim();
     const cleanCategory = String(category ?? '').trim();
     const numericPrice = Number(price);
     const cleanVariant = String(variant ?? '').trim();
+    const cleanImage = String(image ?? '').trim();
 
     if (cleanName.length < 2) {
       errors.name = 'Nama produk minimal 2 karakter.';
@@ -126,6 +140,11 @@
     }
     if (cleanVariant.length < 2) {
       errors.variant = 'Isi ukuran atau varian produk.';
+    }
+    if (cleanImage.length > 255) {
+      errors.image = 'URL gambar maksimal 255 karakter.';
+    } else if (!isValidProductImageUrl(cleanImage)) {
+      errors.image = 'Gunakan URL http(s):// yang valid atau path lokal diawali /.';
     }
 
     return {

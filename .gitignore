@@ -7,3 +7,7 @@ node_modules/
 .vercel
 .DS_Store
 *.log
+admin-credentials.local.md
+admin-credentials*
+admins.local.json
+admins*.local.json

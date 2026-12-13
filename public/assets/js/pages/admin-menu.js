@@ -34,10 +34,15 @@ import { renderAdminProductRow, renderEmptyState, showToast } from '../utils/com
     modalAvailable: document.getElementById('modal-available'),
     modalVariantNote: document.getElementById('modal-variant-note'),
     modalDescription: document.getElementById('modal-description'),
+    modalImage: document.getElementById('modal-image'),
+    imagePreview: document.getElementById('modal-image-preview'),
+    imageFallback: document.getElementById('modal-image-fallback'),
+    clearImageBtn: document.getElementById('clear-image-btn'),
     errName: document.getElementById('err-modal-name'),
     errCategory: document.getElementById('err-modal-category'),
     errPrice: document.getElementById('err-modal-price'),
     errVariant: document.getElementById('err-modal-variant'),
+    errImage: document.getElementById('err-modal-image'),
     deleteModal: document.getElementById('delete-modal'),
     deleteModalDesc: document.getElementById('delete-modal-desc'),
     cancelDeleteBtn: document.getElementById('cancel-delete-btn'),
@@ -104,6 +109,7 @@ import { renderAdminProductRow, renderEmptyState, showToast } from '../utils/com
       [els.modalCategory, els.errCategory],
       [els.modalPrice, els.errPrice],
       [els.modalVariant, els.errVariant],
+      [els.modalImage, els.errImage],
     ].forEach(([input, err]) => {
       input.classList.remove('border-kopiy-danger');
       err.classList.add('hidden');
@@ -117,6 +123,7 @@ import { renderAdminProductRow, renderEmptyState, showToast } from '../utils/com
       [els.modalCategory, els.errCategory, errors.category],
       [els.modalPrice, els.errPrice, errors.price],
       [els.modalVariant, els.errVariant, errors.variant],
+      [els.modalImage, els.errImage, errors.image],
     ];
     let firstInvalid = null;
     map.forEach(([input, errEl, msg]) => {
@@ -128,6 +135,32 @@ import { renderAdminProductRow, renderEmptyState, showToast } from '../utils/com
       }
     });
     firstInvalid?.focus();
+  }
+
+  function updateImagePreview(rawUrl) {
+    const clean = String(rawUrl ?? '').trim();
+    els.clearImageBtn?.classList.toggle('hidden', clean.length === 0);
+
+    const isSafePreview =
+      clean.length > 0 &&
+      ((clean.startsWith('/') && !clean.startsWith('//')) || /^https?:\/\//i.test(clean));
+
+    if (!isSafePreview) {
+      els.imagePreview.src = '';
+      els.imagePreview.classList.add('hidden');
+      els.imageFallback.classList.remove('hidden');
+      return;
+    }
+
+    els.imagePreview.onload = () => {
+      els.imagePreview.classList.remove('hidden');
+      els.imageFallback.classList.add('hidden');
+    };
+    els.imagePreview.onerror = () => {
+      els.imagePreview.classList.add('hidden');
+      els.imageFallback.classList.remove('hidden');
+    };
+    els.imagePreview.src = clean;
   }
 
   function openProductModal(product = null) {
@@ -143,13 +176,16 @@ import { renderAdminProductRow, renderEmptyState, showToast } from '../utils/com
       els.modalAvailable.value = String(Boolean(product.available));
       els.modalVariantNote.value = product.variantNote || '';
       els.modalDescription.value = product.description || '';
+      els.modalImage.value = product.image || '';
     } else {
       els.modalHeading.textContent = 'Tambah Produk Menu';
       els.productForm.reset();
       els.modalCategory.value = 'Espresso Based';
       els.modalAvailable.value = 'true';
+      els.modalImage.value = '';
     }
 
+    updateImagePreview(els.modalImage.value);
     els.modal.classList.remove('hidden');
     els.modalName.focus();
   }
@@ -182,6 +218,7 @@ import { renderAdminProductRow, renderEmptyState, showToast } from '../utils/com
       variant: els.modalVariant.value,
       variantNote: els.modalVariantNote.value,
       description: els.modalDescription.value,
+      image: els.modalImage.value,
       available: els.modalAvailable.value === 'true',
     };
 
@@ -226,6 +263,14 @@ import { renderAdminProductRow, renderEmptyState, showToast } from '../utils/com
     els.closeModalBtn?.addEventListener('click', closeProductModal);
     els.cancelModalBtn?.addEventListener('click', closeProductModal);
     els.productForm?.addEventListener('submit', handleFormSubmit);
+    els.modalImage?.addEventListener('input', (e) => {
+      updateImagePreview(e.target.value);
+    });
+    els.clearImageBtn?.addEventListener('click', () => {
+      els.modalImage.value = '';
+      updateImagePreview('');
+      els.modalImage.focus();
+    });
 
     els.cancelDeleteBtn?.addEventListener('click', closeDeleteModal);
     els.confirmDeleteBtn?.addEventListener('click', async () => {

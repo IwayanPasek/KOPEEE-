@@ -7,6 +7,37 @@ function parsePositiveId(raw) {
   return Number.isInteger(id) && id > 0 ? id : null;
 }
 
+function normalizeAndValidateImageUrl(raw) {
+  if (raw === undefined) {
+    return { provided: false, value: undefined };
+  }
+  if (raw === null) {
+    return { provided: true, value: null };
+  }
+  const value = String(raw).trim();
+  if (!value) {
+    return { provided: true, value: null };
+  }
+  if (value.length > 255) {
+    return { provided: true, error: 'URL gambar maksimal 255 karakter' };
+  }
+  if (value.startsWith('/') && !value.startsWith('//')) {
+    return { provided: true, value };
+  }
+  try {
+    const parsed = new URL(value);
+    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+      return { provided: true, value };
+    }
+  } catch {
+    // fall through to invalid URL error
+  }
+  return {
+    provided: true,
+    error: 'foto_url harus berupa URL http(s):// yang valid atau path lokal diawali /',
+  };
+}
+
 // POST /api/products
 async function createProduct(req, res, next) {
   try {
@@ -24,7 +55,14 @@ async function createProduct(req, res, next) {
     const namaProduk = body.nama_produk ?? body.name;
     const deskripsi = body.deskripsi ?? body.description ?? null;
     const varian = body.varian ?? body.variant ?? 'Regular';
-    const fotoUrl = body.foto_url ?? body.image ?? null;
+    const imageCheck = normalizeAndValidateImageUrl(body.foto_url ?? body.image);
+    if (imageCheck.error) {
+      return res.status(400).json({
+        status: 'error',
+        message: imageCheck.error,
+      });
+    }
+    const fotoUrl = imageCheck.value ?? null;
     const harga = body.harga ?? body.price;
     const isAvailableRaw =
       body.is_available !== undefined ? body.is_available : body.available;
@@ -114,6 +152,16 @@ async function updateProduct(req, res, next) {
     if (mapped.deskripsi === undefined && mapped.description !== undefined) mapped.deskripsi = mapped.description;
     if (mapped.varian === undefined && mapped.variant !== undefined) mapped.varian = mapped.variant;
     if (mapped.foto_url === undefined && mapped.image !== undefined) mapped.foto_url = mapped.image;
+    if (mapped.foto_url !== undefined) {
+      const imageCheck = normalizeAndValidateImageUrl(mapped.foto_url);
+      if (imageCheck.error) {
+        return res.status(400).json({
+          status: 'error',
+          message: imageCheck.error,
+        });
+      }
+      mapped.foto_url = imageCheck.value;
+    }
     if (mapped.harga === undefined && mapped.price !== undefined) mapped.harga = mapped.price;
     if (mapped.is_available === undefined && mapped.available !== undefined) {
       mapped.is_available = mapped.available ? 1 : 0;

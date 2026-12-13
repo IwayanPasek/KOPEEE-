@@ -4,3 +4,7 @@
 db_kopi_order_tidb.sql
 public/README.md
 *.log
+admin-credentials.local.md
+admin-credentials*
+admins.local.json
+admins*.local.json

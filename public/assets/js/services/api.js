@@ -287,7 +287,7 @@ async function updateProduct(productId, patch) {
   if (patch.name !== undefined) body.nama_produk = patch.name.trim();
   if (patch.description !== undefined) body.deskripsi = patch.description.trim();
   if (patch.variant !== undefined) body.varian = patch.variant.trim();
-  if (patch.image !== undefined) body.foto_url = patch.image.trim();
+  if (patch.image !== undefined) body.foto_url = patch.image.trim() || null;
   if (patch.price !== undefined) body.harga = Number(patch.price);
   if (patch.available !== undefined) {
     body.is_available = patch.available ? 1 : 0;
